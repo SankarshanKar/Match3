@@ -1,4 +1,4 @@
-run:
+run: build
 	@./bin/game
 
 build: bin/game
