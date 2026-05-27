@@ -1,7 +1,6 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <time.h>
-#include <math.h>
 
 #include "raylib.h"
 
@@ -69,8 +68,8 @@ void add_score_popup(int x, int y, int amount, Vector2 grid_origin) {
     for (int i = 0; i < MAX_SCORE_POPUPS; i++) {
         if (!score_popups[i].active) {
             score_popups[i].position = (Vector2) {
-                grid_origin.x + x * TILE_SIZE + TILE_SIZE / 2,
-                grid_origin.y + y * TILE_SIZE + TILE_SIZE / 2
+                grid_origin.x + x * TILE_SIZE + TILE_SIZE / 2.0f,
+                grid_origin.y + y * TILE_SIZE + TILE_SIZE / 2.0f
             };
             score_popups[i].amount = amount;
             score_popups[i].lifetime = 1.0f;
@@ -163,8 +162,8 @@ void init_board() {
     int grid_height = BOARD_SIZE * TILE_SIZE;
 
     grid_origin = (Vector2) {
-        (GetScreenWidth() - grid_width) / 2,
-        (GetScreenHeight() - grid_height) / 2
+        (GetScreenWidth() - grid_width) / 2.0f,
+        (GetScreenHeight() - grid_height) / 2.0f
     };
 
     if (find_matches()) {
